@@ -1,0 +1,36 @@
+/home/cx/miniconda3/envs/engram/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+2026-02-07 19:43:23,568 - INFO - Using device: cuda
+2026-02-07 19:43:23,568 - INFO - Loading tokenizer...
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+2026-02-07 19:43:23,773 - INFO - Loading datasets...
+2026-02-07 19:43:23,847 - INFO - Loaded 12032 samples from /mnt/geogpt-doc-new/default/cx/Engram/dataset/mmlu_pro/data/test-00000-of-00001.parquet
+2026-02-07 19:43:23,847 - INFO - Columns: ['question_id', 'question', 'options', 'answer', 'answer_index', 'src', 'category', 'cot_content']
+2026-02-07 19:43:23,861 - INFO - Processed 100 valid samples
+2026-02-07 19:43:23,869 - INFO - Loaded 70 samples from /mnt/geogpt-doc-new/default/cx/Engram/dataset/mmlu_pro/data/validation-00000-of-00001.parquet
+2026-02-07 19:43:23,869 - INFO - Columns: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src']
+2026-02-07 19:43:23,872 - INFO - Processed 70 valid samples
+2026-02-07 19:43:23,872 - INFO - Train samples: 100
+2026-02-07 19:43:23,872 - INFO - Val samples: 70
+2026-02-07 19:43:23,872 - INFO - 
+================================================================================
+2026-02-07 19:43:23,872 - INFO - EXPERIMENT 1: BASELINE (No Engram)
+2026-02-07 19:43:23,872 - INFO - ================================================================================
+2026-02-07 19:43:23,873 - INFO - Loading model from /mnt/geogpt-doc-new/default/cx/Engram/model/deepseek-moe-16b-base
+2026-02-07 19:43:23,916 - ERROR - Error: This modeling file requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`
+Traceback (most recent call last):
+  File "/mnt/geogpt-doc-new/default/cx/Engram/engram_paper_reproduction.py", line 669, in <module>
+    main()
+  File "/mnt/geogpt-doc-new/default/cx/Engram/engram_paper_reproduction.py", line 604, in main
+    model_baseline = DeepSeekWithEngram(model_path, use_engram=False)
+  File "/mnt/geogpt-doc-new/default/cx/Engram/engram_paper_reproduction.py", line 405, in __init__
+    self.base_model = AutoModelForCausalLM.from_pretrained(
+  File "/home/cx/miniconda3/envs/engram/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 553, in from_pretrained
+    model_class = get_class_from_dynamic_module(
+  File "/home/cx/miniconda3/envs/engram/lib/python3.10/site-packages/transformers/dynamic_module_utils.py", line 488, in get_class_from_dynamic_module
+    final_module = get_cached_module_file(
+  File "/home/cx/miniconda3/envs/engram/lib/python3.10/site-packages/transformers/dynamic_module_utils.py", line 315, in get_cached_module_file
+    modules_needed = check_imports(resolved_module_file)
+  File "/home/cx/miniconda3/envs/engram/lib/python3.10/site-packages/transformers/dynamic_module_utils.py", line 180, in check_imports
+    raise ImportError(
+ImportError: This modeling file requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`
